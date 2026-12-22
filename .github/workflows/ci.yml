@@ -31,6 +31,8 @@ jobs:
         run: npm run test:themes
       - name: Photo pipeline golden images (preview = saved; no drift)
         run: npm run test:golden
+      - name: Documents scroll (every kind, by wheel and keyboard)
+        run: npm run test:docs
       - name: File associations are up to date with src/formats.json
         run: node scripts/gen-associations.mjs --check
 

@@ -10,6 +10,7 @@
   import "pdfjs-dist/web/pdf_viewer.css";
   import { onMount } from "svelte";
   import type { OpenedFile } from "../../lib/types";
+  import { reading } from "./reading";
 
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -187,7 +188,7 @@
   {#if error}
     <p class="error">{error}</p>
   {:else}
-    <div class="pages" bind:this={scroller} bind:clientWidth={width} onscroll={update}>
+    <div class="pages" bind:this={scroller} use:reading bind:clientWidth={width} onscroll={update}>
       {#each sizes as s, i (i)}
         <div class="page" bind:this={pageEls[i]} style:width="{s.w * scale}px" style:height="{s.h * scale}px"></div>
       {/each}

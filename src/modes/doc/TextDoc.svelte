@@ -2,7 +2,6 @@
   // Plain text and code: edit in place, find & replace (Ctrl+F / Ctrl+H), Save keeps the file's
   // encoding and line endings.
   import Search from "@lucide/svelte/icons/search";
-  import { onMount } from "svelte";
   import type { OpenedFile } from "../../lib/types";
   import { doc, saveDoc } from "./doc.svelte";
   import SaveStrip from "./SaveStrip.svelte";
@@ -76,7 +75,14 @@
     e.stopPropagation();
   }
 
-  onMount(() => area?.focus());
+  // Ready to type at the top once the text is in (while loading, the box can't take the keyboard).
+  let started = false;
+  $effect(() => {
+    if (started || !area || doc.loading || doc.path !== file.path) return;
+    started = true;
+    area.setSelectionRange(0, 0);
+    area.focus({ preventScroll: true });
+  });
 
   const ENC: Record<string, string> = { "utf-8": "UTF-8", "utf-8-bom": "UTF-8 with BOM", "utf-16le": "UTF-16", "utf-16be": "UTF-16 BE", "windows-1252": "Windows-1252" };
   const lines = $derived(doc.text ? doc.text.split("\n").length : 0);

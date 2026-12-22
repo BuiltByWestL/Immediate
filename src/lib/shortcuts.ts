@@ -11,7 +11,7 @@ export const SHORTCUTS: { group: string; items: [string[], string][] }[] = [
       [[MOD, "R"], "Record audio"],
       [[MOD, "W"], "Close window"],
       [["←", "→"], "Previous / next file in the folder"],
-      [["Home", "End"], "First / last file"],
+      [["Home", "End"], "First / last file (in a document: top / bottom)"],
       [[MOD, "C"], "Copy the picture"],
       [[MOD, "Shift", "C"], "Copy the file’s location"],
     ],

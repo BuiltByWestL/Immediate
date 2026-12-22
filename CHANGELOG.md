@@ -2,6 +2,13 @@
 
 Each release's notes come from its section here (the release page and the update offer in the app show them). Write them for people using Immediate, not for developers.
 
+## 0.3.1
+
+**Documents**
+- Fixed: long Markdown, CSV, spreadsheet, PDF and Word files couldn't be scrolled.
+- Page Up / Page Down, Space, Home and End work as soon as a document opens, without clicking it first.
+- Markdown: links to a heading in the same file jump to it, and the page beside Edit keeps a readable width on wide windows.
+
 ## 0.3.0
 
 **Video**

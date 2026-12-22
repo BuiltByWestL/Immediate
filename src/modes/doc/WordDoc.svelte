@@ -7,6 +7,7 @@
   import mammoth from "mammoth";
   import { onMount } from "svelte";
   import type { OpenedFile } from "../../lib/types";
+  import { reading } from "./reading";
 
   let { file }: { file: OpenedFile } = $props();
   let html = $state("");
@@ -31,7 +32,7 @@
   }
 </script>
 
-<div class="scroll">
+<div class="scroll" use:reading>
   {#if error}
     <p class="error">{error}</p>
   {:else if !html}

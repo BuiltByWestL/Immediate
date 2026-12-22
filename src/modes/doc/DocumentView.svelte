@@ -43,10 +43,10 @@
 </div>
 
 <style>
+  /* Exactly the viewer's size, so long documents scroll inside instead of running past it. */
   .doc {
-    position: relative;
-    flex: 1;
-    min-width: 0;
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     background: var(--canvas);

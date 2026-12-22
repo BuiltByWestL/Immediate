@@ -32,6 +32,7 @@ npm run tauri dev          # run the app with hot reload
 npm run check              # type-check
 npm run test:themes        # every theme passes the contrast check
 npm run test:golden        # photo pipeline: preview = saved, no drift (uses installed Chrome/Edge)
+npm run test:docs          # every kind of document scrolls (uses installed Chrome/Edge)
 cargo test --manifest-path src-tauri/Cargo.toml
 npm run tauri build        # release build + installer
 npm run bench:startup      # startup budget (after a release build)
@@ -48,6 +49,7 @@ npm run bench:startup      # startup budget (after a release build)
 | `scripts/gen-associations.mjs` | Regenerates the Windows installer's "Open with" / right-click registration and the macOS/Linux file associations from `src/formats.json`. Run after changing that file. |
 | `scripts/make-fixtures.mjs` | Generates small test media in `test-fixtures/` with ffmpeg. |
 | `scripts/golden-test.mjs` | Golden-image test of the photo pipeline (`--update` rewrites the references in `tests/golden/`). |
+| `scripts/doc-test.mjs` | Opens a long file of each document kind in the built UI and checks that it scrolls by wheel and keyboard, to the end. |
 | `scripts/release-notes.mjs` | Prints a version's notes from `CHANGELOG.md`; the release workflow uses them for the release page and the in-app update offer. |
 | `scripts/playback-matrix.html` | Shows which fixtures the webview engine decodes natively (the rest use an ffmpeg preview proxy). |
 

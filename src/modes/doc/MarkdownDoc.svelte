@@ -6,6 +6,7 @@
   import { marked } from "marked";
   import type { OpenedFile } from "../../lib/types";
   import { doc, saveDoc } from "./doc.svelte";
+  import { reading } from "./reading";
   import SaveStrip from "./SaveStrip.svelte";
 
   let { file }: { file: OpenedFile } = $props();
@@ -38,13 +39,34 @@
       .catch(() => {});
   });
 
+  /** The heading (or named anchor) a #link points to, named the way GitHub names headings. */
+  function anchor(hash: string): Element | null {
+    let id = hash;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {
+      /* a stray % in the link: use it as written */
+    }
+    if (!article || !id) return null;
+    const named = article.querySelector(`#${CSS.escape(id)}, a[name="${CSS.escape(id)}"]`);
+    if (named) return named;
+    const seen = new Map<string, number>();
+    for (const h of article.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+      const slug = (h.textContent ?? "").trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+      const n = seen.get(slug) ?? 0;
+      seen.set(slug, n + 1);
+      if ((n ? `${slug}-${n}` : slug) === id.toLowerCase()) return h;
+    }
+    return null;
+  }
+
   function onclick(e: MouseEvent) {
     const a = (e.target as HTMLElement).closest("a");
     if (!a) return;
     e.preventDefault();
     const href = a.getAttribute("href") ?? "";
     if (/^(https?:|mailto:)/i.test(href)) openUrl(href).catch(() => {});
-    else if (href.startsWith("#")) document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView();
+    else if (href.startsWith("#")) anchor(href.slice(1))?.scrollIntoView();
   }
 
   function onkeydown(e: KeyboardEvent) {
@@ -64,13 +86,17 @@
       <button type="button" role="radio" aria-checked={editing} onclick={() => (editing = true)}>Edit</button>
     </div>
   </SaveStrip>
-  <div class="panes">
-    {#if editing}
-      <textarea bind:value={doc.text} spellcheck="true" aria-label="{file.name} text"></textarea>
-    {/if}
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-    <article class="prose" bind:this={article} {onclick}>{@html html}</article>
-  </div>
+  {#if doc.error}
+    <p class="error">{doc.error}</p>
+  {:else}
+    <div class="panes" class:split={editing}>
+      {#if editing}
+        <textarea bind:value={doc.text} spellcheck="true" aria-label="{file.name} text"></textarea>
+      {/if}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+      <article class="prose" bind:this={article} use:reading {onclick}>{@html html}</article>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -85,8 +111,13 @@
     min-height: 0;
     display: flex;
   }
+  .error {
+    margin: auto;
+    color: var(--danger);
+  }
   textarea {
     flex: 1;
+    min-width: 0;
     padding: var(--s5);
     border: 0;
     border-right: 1px solid var(--line);
@@ -102,6 +133,7 @@
   }
   .prose {
     flex: 1;
+    min-width: 0;
     overflow: auto;
     padding: var(--s6) max(var(--s6), calc((100% - 72ch) / 2));
     background: var(--bg);
@@ -109,6 +141,10 @@
     line-height: 1.65;
     user-select: text;
     -webkit-user-select: text;
+  }
+  /* Beside the text, the page has half the width to center in. */
+  .split .prose {
+    padding-inline: max(var(--s6), calc((50% - 72ch) / 2));
   }
   .prose :global(h1),
   .prose :global(h2),

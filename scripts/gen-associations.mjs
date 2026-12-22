@@ -151,7 +151,9 @@ let stale = 0;
 for (const [rel, text] of outputs) {
   const file = resolve(root, rel);
   const current = existsSync(file) ? readFileSync(file, "utf8") : null;
-  if (current === text) continue;
+  // Git may check files out with Windows line endings; that isn't a difference.
+  const same = (s) => s?.replace(/\r\n/g, "\n");
+  if (same(current) === same(text)) continue;
   if (check) {
     console.error(`out of date: ${rel}`);
     stale++;

@@ -1,6 +1,8 @@
 <script lang="ts">
   // A table for CSV and spreadsheets. Only the rows on screen exist, so huge files stay smooth.
   // The first row is the header (sticky; click to sort the view). Double-click a cell to edit.
+  import { reading } from "./reading";
+
   let {
     rows,
     editable = false,
@@ -64,7 +66,7 @@
   };
 </script>
 
-<div class="grid" bind:this={box} bind:clientHeight={height} onscroll={() => (top = box.scrollTop)}>
+<div class="grid" bind:this={box} use:reading bind:clientHeight={height} onscroll={() => (top = box.scrollTop)}>
   <div class="inner" style:width="{total}px" style:height="{(order.length + 1) * ROW}px">
     <div class="row head" style:top="{top}px">
       <span class="num gutter"></span>

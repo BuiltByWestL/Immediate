@@ -183,10 +183,13 @@
     // Native player controls handle their own keys while focused.
     const onMedia = e.target instanceof HTMLMediaElement;
 
+    // In a document, Home and End go to its top and bottom.
+    const inDocument = ui.file?.kind === "document";
+
     if (key === "ArrowRight" && !onMedia) go(1);
     else if (key === "ArrowLeft" && !onMedia) go(-1);
-    else if (key === "Home") goTo(0);
-    else if (key === "End") goTo(ui.list.length - 1);
+    else if (key === "Home" && !inDocument) goTo(0);
+    else if (key === "End" && !inDocument) goTo(ui.list.length - 1);
     else if (key === "0") viewer.command?.("fit");
     else if (key === "1") viewer.command?.("actual");
     else if (key === "+" || key === "=") viewer.command?.("in");

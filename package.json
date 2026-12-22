@@ -13,6 +13,7 @@
     "bench:startup": "node scripts/bench-startup.mjs",
     "test:themes": "node scripts/theme-contrast-test.mjs",
     "test:golden": "node scripts/golden-test.mjs",
+    "test:docs": "node scripts/doc-test.mjs",
     "gen:associations": "node scripts/gen-associations.mjs",
     "tauri": "tauri"
   },
